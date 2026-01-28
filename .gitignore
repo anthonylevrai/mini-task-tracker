@@ -1,0 +1,9 @@
+#  Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+
+# User-specific
+*.user
+*.log
