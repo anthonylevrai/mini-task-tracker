@@ -16,6 +16,7 @@ void printMenu() {
     std::cout << "3) Mark task done\n";
     std::cout << "4) Save tasks\n";
     std::cout << "5) Load tasks\n";
+    std::cout << "6) Delete task\n";
     std::cout << "0) Quit\n";
     std::cout << "Choose: ";
 }
@@ -69,6 +70,28 @@ void markDone(std::vector<Task>& tasks) {
     std::cout << "Marked done.\n";
 }
 
+void deleteTask(std::vector<Task>& tasks) {
+    if (tasks.empty()) {
+        std::cout << "No tasks to delete.\n";
+        return;
+    }
+
+    listTasks(tasks);
+    std::cout << "Enter task number to delete: ";
+
+    int num = 0;
+    std::cin >> num;
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+    if (num < 1 || num >(int)tasks.size()) {
+        std::cout << "Invalid number.\n";
+        return;
+    }
+
+    tasks.erase(tasks.begin() + (num - 1));
+    std::cout << "Deleted.\n";
+}
+
 bool saveTasks(const std::vector<Task>& tasks, const std::string& filename) {
     std::ofstream out(filename);
     if (!out) return false;
@@ -120,6 +143,9 @@ int main() {
         case 5:
             if (loadTasks(tasks, filename)) std::cout << "Loaded from " << filename << "\n";
             else std::cout << "Load failed (file missing?).\n";
+            break;
+        case 6: 
+            deleteTask(tasks);
             break;
         default:
             std::cout << "Unknown option.\n";
